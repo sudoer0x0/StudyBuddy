@@ -2,8 +2,37 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'StudyBuddy',
-  description: 'Your Personal Study Companion',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://studybuddy.yungswag.xyz'),
+  title: {
+    default: 'StudyBuddy - Your Personal AI Study Companion',
+    template: '%s | StudyBuddy',
+  },
+  description: 'Organize course materials, interact with AI study assistants, and master your subjects with StudyBuddy.',
+  keywords: ['StudyBuddy', 'study companion', 'AI study assistant', 'course management', 'flashcards', 'pomodoro timer'],
+  authors: [{ name: 'StudyBuddy' }],
+  creator: 'StudyBuddy',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://studybuddy.yungswag.xyz',
+    title: 'StudyBuddy - Your Personal AI Study Companion',
+    description: 'Organize course materials, interact with AI study assistants, and master your subjects with StudyBuddy.',
+    siteName: 'StudyBuddy',
+    images: [
+      {
+        url: '/android-chrome-512x512.png',
+        width: 512,
+        height: 512,
+        alt: 'StudyBuddy Logo',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'StudyBuddy - Your Personal AI Study Companion',
+    description: 'Organize course materials, interact with AI study assistants, and master your subjects with StudyBuddy.',
+    images: ['/android-chrome-512x512.png'],
+  },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -13,6 +42,16 @@ export const metadata: Metadata = {
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    other: [
+      {
+        rel: 'android-chrome-192x192',
+        url: '/android-chrome-192x192.png',
+      },
+      {
+        rel: 'android-chrome-512x512',
+        url: '/android-chrome-512x512.png',
+      },
     ],
   },
   manifest: '/site.webmanifest',

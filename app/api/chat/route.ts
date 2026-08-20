@@ -19,10 +19,10 @@ const TEXT_MODEL   = 'openrouter/free'
 const VISION_MODEL = 'openrouter/free'
 
 const openai = new OpenAI({
-  apiKey: process.env.OPENROUTER_API_KEY!,
+  apiKey: process.env.OPENROUTER_API_KEY || 'missing_key_build_placeholder',
   baseURL: 'https://openrouter.ai/api/v1',
   defaultHeaders: {
-    'HTTP-Referer': process.env.NEXT_PUBLIC_APP_URL ?? 'https://studybuddy-x.vercel.app',
+    'HTTP-Referer': process.env.NEXT_PUBLIC_APP_URL ?? 'https://studybuddy.yungswag.xyz',
     'X-Title': 'StudyBuddy',
   },
 })
@@ -38,6 +38,10 @@ function sseEvent(obj: Record<string, unknown>): Uint8Array {
 }
 
 export async function POST(request: Request) {
+  if (!process.env.OPENROUTER_API_KEY) {
+    return new Response(JSON.stringify({ error: 'OpenRouter API key is not configured.' }), { status: 500 })
+  }
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) {
