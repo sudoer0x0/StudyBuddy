@@ -6,7 +6,6 @@ import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import rehypeRaw from 'rehype-raw'
 import { cn } from '@/lib/utils'
-import 'highlight.js/styles/github.css'
 
 export const MarkdownRenderer = React.memo(function MarkdownRenderer({ content, className }: { content: string; className?: string }) {
   return (

@@ -116,24 +116,28 @@ export function DocumentViewer({ material, placeholder, placeholderDesc, uploadi
       )}
 
       {/* Toolbar */}
-      <div data-tour="reader-fullscreen" className="flex items-center gap-2 px-3 py-1.5 border-b bg-muted/20 shrink-0">
-        <FileText className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-        <span className="text-xs font-medium truncate flex-1 text-foreground">{material.name}</span>
-        {material.file_size && <span className="text-[10px] text-muted-foreground shrink-0">{formatSize(material.file_size)}</span>}
-        <div className="flex items-center gap-0.5 shrink-0 ml-1">
+      <div data-tour="reader-fullscreen" className="flex items-center gap-2 px-3 py-2 border-b bg-muted/20 shrink-0 min-h-[44px]">
+        <FileText className="h-4 w-4 text-muted-foreground shrink-0" />
+        <span className="text-xs font-semibold truncate flex-1 text-foreground">{material.name}</span>
+        {material.file_size && <span className="text-[10px] text-muted-foreground shrink-0 hidden sm:inline">{formatSize(material.file_size)}</span>}
+        <div className="flex items-center gap-1 shrink-0 ml-1">
           {url && (
             <>
-              <a href={url} download={material.name}>
-                <Button variant="ghost" size="icon" className="h-6 w-6" title="Download"><Download className="h-3 w-3" /></Button>
+              <a href={url} download={material.name} aria-label="Download file">
+                <Button variant="ghost" size="icon" className="h-8 w-8 min-h-[36px] min-w-[36px]" title="Download">
+                  <Download className="h-4 w-4" />
+                </Button>
               </a>
-              <a href={url} target="_blank" rel="noopener noreferrer">
-                <Button variant="ghost" size="icon" className="h-6 w-6" title="Open in new tab"><ExternalLink className="h-3 w-3" /></Button>
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label="Open in new tab">
+                <Button variant="ghost" size="icon" className="h-8 w-8 min-h-[36px] min-w-[36px]" title="Open in new tab">
+                  <ExternalLink className="h-4 w-4" />
+                </Button>
               </a>
             </>
           )}
-          <Button variant="ghost" size="icon" className="h-6 w-6" title={fullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+          <Button variant="ghost" size="icon" className="h-8 w-8 min-h-[36px] min-w-[36px]" title={fullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
             onClick={() => fullscreen ? document.exitFullscreen?.() : document.querySelector('.flex-col.h-full.bg-background')?.requestFullscreen?.()}>
-            {fullscreen ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
+            {fullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </Button>
         </div>
       </div>

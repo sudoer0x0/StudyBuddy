@@ -67,8 +67,18 @@ export default function ForgotPasswordPage() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email">{t('auth.email')}</Label>
-                  <Input id="email" type="email" placeholder="you@example.com"
-                    value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" />
+                  <Input
+                    id="email"
+                    type="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    required
+                    autoComplete="email"
+                    className="text-base sm:text-sm h-10"
+                  />
                 </div>
               </CardContent>
               <CardFooter>

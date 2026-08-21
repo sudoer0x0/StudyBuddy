@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { AppSidebar } from '@/components/AppSidebar'
+import { MobileNav } from '@/components/MobileNav'
 import { PomodoroProvider } from '@/components/PomodoroContext'
 import { PomodoroNotification } from '@/components/PomodoroNotification'
 import { OnboardingTour } from '@/components/OnboardingTour'
@@ -27,9 +28,12 @@ export default async function ProtectedLayout({
       <PomodoroProvider firstName={profile?.first_name}>
         <PomodoroNotification />
         <OnboardingTour />
-        <div className="flex h-screen overflow-hidden bg-background">
+        <div className="flex flex-col md:flex-row h-screen h-[100dvh] overflow-hidden bg-background">
           <AppSidebar profile={profile} email={user.email} />
-          <main className="flex-1 overflow-auto min-w-0">{children}</main>
+          <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <MobileNav profile={profile} email={user.email} />
+            <main className="flex-1 overflow-auto min-w-0">{children}</main>
+          </div>
         </div>
       </PomodoroProvider>
   )

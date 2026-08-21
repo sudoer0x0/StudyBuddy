@@ -339,8 +339,8 @@ export default function CoursePage() {
 
   // Materials sidebar content component
   const materialsPanelContent = (
-    <div className="flex flex-col h-full bg-background">
-      <div className="flex items-center justify-between px-3 py-2 border-b shrink-0 gap-1">
+    <div className="flex flex-col h-full bg-background overflow-hidden">
+      <div className="flex items-center justify-between px-3 py-2.5 border-b shrink-0 gap-1 min-h-[44px]">
         <div>
           <p className="text-xs font-semibold text-foreground">{t('course.materials')}</p>
           <p className="text-[10px] text-muted-foreground">
@@ -351,7 +351,7 @@ export default function CoursePage() {
           {/* Sort menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-7 w-7" title="Sort by">
+              <Button variant="ghost" size="icon" className="h-8 w-8 min-h-[36px] min-w-[36px]" title="Sort by">
                 <ArrowUpDown className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>
@@ -370,15 +370,15 @@ export default function CoursePage() {
           <Button
             size="icon"
             variant="ghost"
-            className="h-7 w-7"
+            className="h-8 w-8 min-h-[36px] min-w-[36px]"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading || isOffline}
             title={t('course.uploadMaterial')}
           >
             {uploading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin text-primary" />
             ) : (
-              <Upload className="h-3.5 w-3.5" />
+              <Upload className="h-4 w-4" />
             )}
           </Button>
         </div>
@@ -399,48 +399,72 @@ export default function CoursePage() {
         }}
         onClick={() => !uploading && !isOffline && fileInputRef.current?.click()}
         className={cn(
-          'mx-2 mt-2 mb-1 border-2 border-dashed rounded-md p-2.5 text-center text-[10px] text-muted-foreground transition-colors cursor-pointer',
-          materialsDragOver ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50',
+          'mx-2.5 mt-2.5 mb-1.5 border-2 border-dashed rounded-xl p-3 text-center text-xs text-muted-foreground transition-colors cursor-pointer active:scale-[0.99]',
+          materialsDragOver ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50 bg-card/50',
           (uploading || isOffline) && 'opacity-50 pointer-events-none'
         )}
       >
-        <Upload className="h-3.5 w-3.5 mx-auto mb-0.5 opacity-40" />
-        {uploading ? 'Uploading…' : isOffline ? 'Offline' : 'Click or drag to upload (up to 50MB)'}
+        <Upload className="h-4 w-4 mx-auto mb-1 opacity-50 text-primary" />
+        <span className="font-medium">
+          {uploading ? 'Uploading files…' : isOffline ? 'Offline' : 'Tap or drop files to upload (up to 50MB)'}
+        </span>
       </div>
 
       <ScrollArea className="flex-1">
-        <div className="p-1.5 space-y-0.5">
+        <div className="p-2 space-y-1">
           {sorted.length === 0 && (
-            <p className="text-[10px] text-muted-foreground text-center py-6">
-              {t('course.noMaterials')}
-            </p>
+            <div className="flex flex-col items-center justify-center py-10 px-4 text-center">
+              <div className="rounded-full bg-muted/60 p-4 mb-3">
+                <FileText className="h-8 w-8 text-muted-foreground/40" />
+              </div>
+              <p className="text-sm font-semibold text-foreground mb-1">
+                {t('course.noMaterials')}
+              </p>
+              <p className="text-xs text-muted-foreground max-w-xs leading-relaxed mb-4">
+                Upload your lecture slides, PDFs, or documents to begin reading and chatting with the AI.
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5 min-h-[36px]"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading || isOffline}
+              >
+                <Upload className="h-3.5 w-3.5" />
+                Upload First File
+              </Button>
+            </div>
           )}
+
           {sorted.map(mat => (
             <div
               key={mat.id}
               className={cn(
-                'group flex items-center gap-1.5 rounded-md px-2 py-1.5 cursor-pointer transition-colors select-none',
+                'group flex items-center gap-2 rounded-lg px-2.5 py-2 cursor-pointer transition-all select-none min-h-[48px] active:scale-[0.99]',
                 selectedMaterial?.id === mat.id
-                  ? 'bg-primary text-primary-foreground'
-                  : 'hover:bg-accent'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  : 'hover:bg-accent bg-card/40 border border-border/40'
               )}
-              onClick={() => openMaterial(mat)}
+              onClick={() => {
+                openMaterial(mat)
+                setMobileTab('reader')
+              }}
             >
               <div
                 className={cn(
-                  'shrink-0',
-                  selectedMaterial?.id === mat.id && '[&_svg]:!text-primary-foreground'
+                  'shrink-0 p-1 rounded-md bg-background/50',
+                  selectedMaterial?.id === mat.id && '[&_svg]:!text-primary-foreground bg-white/10'
                 )}
               >
                 <FileIcon mime={mat.mime_type} name={mat.name} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-medium truncate leading-tight">{mat.name}</p>
+                <p className="text-xs font-semibold truncate leading-tight">{mat.name}</p>
                 <p
                   className={cn(
-                    'text-[9px]',
+                    'text-[10px]',
                     selectedMaterial?.id === mat.id
-                      ? 'text-primary-foreground/60'
+                      ? 'text-primary-foreground/70'
                       : 'text-muted-foreground'
                   )}
                 >
@@ -448,35 +472,37 @@ export default function CoursePage() {
                   {formatDistanceToNow(new Date(mat.created_at), { addSuffix: true })}
                 </p>
               </div>
-              <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+              <div className="flex items-center gap-0.5 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity shrink-0">
                 <button
                   onClick={e => {
                     e.stopPropagation()
                     handleDownload(mat)
                   }}
                   className={cn(
-                    'rounded p-0.5',
+                    'rounded-md p-1.5 min-h-[32px] min-w-[32px] flex items-center justify-center transition-colors',
                     selectedMaterial?.id === mat.id
                       ? 'text-primary-foreground hover:bg-white/20'
-                      : 'text-muted-foreground hover:bg-muted'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   )}
                   title="Download"
+                  aria-label="Download"
                 >
-                  <Download className="h-3 w-3" />
+                  <Download className="h-3.5 w-3.5" />
                 </button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <button
                       onClick={e => e.stopPropagation()}
                       className={cn(
-                        'rounded p-0.5',
+                        'rounded-md p-1.5 min-h-[32px] min-w-[32px] flex items-center justify-center transition-colors',
                         selectedMaterial?.id === mat.id
                           ? 'text-primary-foreground hover:bg-white/20'
                           : 'text-destructive hover:bg-destructive/10'
                       )}
                       title="Delete"
+                      aria-label="Delete"
                     >
-                      <Trash2 className="h-3 w-3" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
@@ -500,6 +526,22 @@ export default function CoursePage() {
               </div>
             </div>
           ))}
+
+          {/* Mobile Course Overview / Study Tips Card to naturally fill space */}
+          {sorted.length > 0 && (
+            <div className="mt-4 p-3 rounded-xl border border-border/60 bg-muted/20 space-y-2 lg:hidden">
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: course?.color || '#3b82f6' }}
+                />
+                <span className="text-xs font-semibold text-foreground">{course?.name}</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                💡 <strong>Study Tip:</strong> Tap any file to open the Reader, or switch to the <strong>AI Assistant</strong> tab to ask questions and generate flashcard summaries from your materials!
+              </p>
+            </div>
+          )}
         </div>
       </ScrollArea>
       <input
@@ -530,12 +572,13 @@ export default function CoursePage() {
       )}
 
       {/* Top header bar */}
-      <header className="flex items-center gap-2 border-b px-3 py-2 bg-background shrink-0 z-10">
+      <header className="flex items-center gap-2 border-b px-3 py-2 bg-background shrink-0 z-10 min-h-[48px]">
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7"
+          className="h-8 w-8 min-h-[36px] min-w-[36px]"
           onClick={() => router.push(`/${locale}/dashboard`)}
+          aria-label="Back to Dashboard"
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
@@ -547,10 +590,10 @@ export default function CoursePage() {
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-semibold truncate text-foreground">{course.name}</h1>
+            <h1 className="text-xs sm:text-sm font-semibold truncate text-foreground">{course.name}</h1>
             {course.code && (
               <span
-                className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide"
+                className="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold tracking-wide"
                 style={{
                   backgroundColor: course.color,
                   color: isColorDark(course.color) ? '#ffffff' : '#1a1a1a',
@@ -561,7 +604,7 @@ export default function CoursePage() {
             )}
           </div>
           {course.description && (
-            <p className="text-[10px] text-muted-foreground truncate">{course.description}</p>
+            <p className="text-[10px] text-muted-foreground truncate hidden sm:block">{course.description}</p>
           )}
         </div>
 
@@ -573,7 +616,7 @@ export default function CoursePage() {
               data-tour="materials-toggle"
               variant={materialsOpen ? 'secondary' : 'ghost'}
               size="sm"
-              className="h-7 text-xs gap-1 px-2"
+              className="h-8 text-xs gap-1 px-2.5"
               onClick={() => setMaterialsOpen(v => !v)}
             >
               {materialsOpen ? (
@@ -587,7 +630,7 @@ export default function CoursePage() {
               data-tour="ai-toggle"
               variant={aiOpen ? 'default' : 'ghost'}
               size="sm"
-              className="h-7 text-xs gap-1 px-2"
+              className="h-8 text-xs gap-1 px-2.5"
               onClick={() => setAiOpen(v => !v)}
             >
               <Bot className="h-3.5 w-3.5" />
@@ -600,7 +643,7 @@ export default function CoursePage() {
             data-tour="pomodoro-timer"
             variant="ghost"
             size="sm"
-            className="h-7 text-xs gap-1 px-2 transition-colors"
+            className="h-8 text-xs gap-1 px-2 sm:px-2.5 transition-colors min-h-[36px]"
             onClick={() => setPomodoroOpen(true)}
             title="Pomodoro Timer"
             style={timerBtnStyle}
@@ -616,7 +659,7 @@ export default function CoursePage() {
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 text-xs gap-1 px-2 text-muted-foreground hover:text-foreground"
+            className="h-8 text-xs gap-1 px-2 text-muted-foreground hover:text-foreground min-h-[36px]"
             onClick={() => {
               if (typeof window !== 'undefined') {
                 window.dispatchEvent(
@@ -639,40 +682,40 @@ export default function CoursePage() {
         <button
           onClick={() => setMobileTab('materials')}
           className={cn(
-            'flex-1 py-1.5 text-xs font-medium rounded-md transition-colors text-center flex items-center justify-center gap-1',
+            'flex-1 py-2 text-xs font-medium rounded-lg transition-colors text-center flex items-center justify-center gap-1.5 min-h-[40px]',
             mobileTab === 'materials'
               ? 'bg-background shadow-xs text-foreground font-semibold'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >
           <File className="h-3.5 w-3.5" />
-          <span>Materials ({materials.length})</span>
+          <span>Files ({materials.length})</span>
         </button>
         <button
           onClick={() => setMobileTab('reader')}
           className={cn(
-            'flex-1 py-1.5 text-xs font-medium rounded-md transition-colors text-center flex items-center justify-center gap-1',
+            'flex-1 py-2 text-xs font-medium rounded-lg transition-colors text-center flex items-center justify-center gap-1.5 min-h-[40px]',
             mobileTab === 'reader'
               ? 'bg-background shadow-xs text-foreground font-semibold'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >
           <BookMarked className="h-3.5 w-3.5" />
-          <span className="truncate max-w-[120px]">
+          <span className="truncate max-w-[100px] sm:max-w-[160px]">
             {selectedMaterial ? selectedMaterial.name : 'Reader'}
           </span>
         </button>
         <button
           onClick={() => setMobileTab('ai')}
           className={cn(
-            'flex-1 py-1.5 text-xs font-medium rounded-md transition-colors text-center flex items-center justify-center gap-1',
+            'flex-1 py-2 text-xs font-medium rounded-lg transition-colors text-center flex items-center justify-center gap-1.5 min-h-[40px]',
             mobileTab === 'ai'
               ? 'bg-background shadow-xs text-foreground font-semibold'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >
           <Bot className="h-3.5 w-3.5" />
-          <span>AI Assistant</span>
+          <span>AI Tutor</span>
         </button>
       </div>
 

@@ -1,5 +1,14 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { PWAProvider } from '@/components/PWAProvider'
+
+export const viewport: Viewport = {
+  themeColor: '#09090b',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://studybuddy.yungswag.xyz'),
@@ -11,6 +20,12 @@ export const metadata: Metadata = {
   keywords: ['StudyBuddy', 'study companion', 'AI study assistant', 'course management', 'flashcards', 'pomodoro timer'],
   authors: [{ name: 'StudyBuddy' }],
   creator: 'StudyBuddy',
+  applicationName: 'StudyBuddy',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'StudyBuddy',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -54,7 +69,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  manifest: '/site.webmanifest',
+  manifest: '/manifest.json',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -66,7 +81,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
         <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="StudyBuddy" />
         {/* 
           Blocking theme-init script — runs synchronously BEFORE first paint.
           Applies saved dark/light mode and accent color with zero flash.
@@ -98,7 +117,10 @@ el.setAttribute('dir',loc==='ar'?'rtl':'ltr');
           }}
         />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <PWAProvider />
+        {children}
+      </body>
     </html>
   )
 }

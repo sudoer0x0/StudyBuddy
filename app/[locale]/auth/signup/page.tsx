@@ -12,6 +12,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription }
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { BookOpen, Loader2, Eye, EyeOff } from 'lucide-react'
 import { toast } from 'sonner'
+import { cn } from '@/lib/utils'
 
 export default function SignupPage() {
   const t = useTranslations()
@@ -76,29 +77,65 @@ export default function SignupPage() {
                   {errorMsg}
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">{t('auth.firstName')}</Label>
-                  <Input id="firstName" placeholder="John" value={firstName} onChange={e => setFirstName(e.target.value)} required />
+                  <Input
+                    id="firstName"
+                    placeholder="John"
+                    value={firstName}
+                    onChange={e => setFirstName(e.target.value)}
+                    required
+                    className="text-base sm:text-sm h-10"
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="lastName">{t('auth.lastName')}</Label>
-                  <Input id="lastName" placeholder="Doe" value={lastName} onChange={e => setLastName(e.target.value)} required />
+                  <Input
+                    id="lastName"
+                    placeholder="Doe"
+                    value={lastName}
+                    onChange={e => setLastName(e.target.value)}
+                    required
+                    className="text-base sm:text-sm h-10"
+                  />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">{t('auth.email')}</Label>
-                <Input id="email" type="email" placeholder="you@example.com" value={email}
-                  onChange={e => { setEmail(e.target.value); setErrorMsg(null) }} required autoComplete="email" />
+                <Input
+                  id="email"
+                  type="email"
+                  inputMode="email"
+                  autoCapitalize="none"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={e => { setEmail(e.target.value); setErrorMsg(null) }}
+                  required
+                  autoComplete="email"
+                  className="text-base sm:text-sm h-10"
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">{t('auth.password')}</Label>
                 <div className="relative">
-                  <Input id="password" type={showPassword ? 'text' : 'password'} placeholder={t('auth.minPassword')}
-                    value={password} onChange={e => { setPassword(e.target.value); setErrorMsg(null) }}
-                    required autoComplete="new-password" className="pr-9" />
-                  <button type="button" onClick={() => setShowPassword(v => !v)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" tabIndex={-1}>
+                  <Input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder={t('auth.minPassword')}
+                    value={password}
+                    onChange={e => { setPassword(e.target.value); setErrorMsg(null) }}
+                    required
+                    autoComplete="new-password"
+                    className="pr-10 text-base sm:text-sm h-10"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(v => !v)}
+                    className="absolute right-0 top-0 bottom-0 px-3 flex items-center justify-center text-muted-foreground hover:text-foreground active:scale-95 transition-transform"
+                    tabIndex={-1}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
@@ -106,11 +143,23 @@ export default function SignupPage() {
               <div className="space-y-2">
                 <Label htmlFor="confirm">{t('auth.confirmPassword')}</Label>
                 <div className="relative">
-                  <Input id="confirm" type={showPassword ? 'text' : 'password'} placeholder="Repeat password"
-                    value={confirm} onChange={e => { setConfirm(e.target.value); setErrorMsg(null) }}
-                    required autoComplete="new-password" className={passwordMismatch ? 'border-destructive pr-9' : 'pr-9'} />
-                  <button type="button" onClick={() => setShowPassword(v => !v)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" tabIndex={-1}>
+                  <Input
+                    id="confirm"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Repeat password"
+                    value={confirm}
+                    onChange={e => { setConfirm(e.target.value); setErrorMsg(null) }}
+                    required
+                    autoComplete="new-password"
+                    className={cn('pr-10 text-base sm:text-sm h-10', passwordMismatch && 'border-destructive')}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(v => !v)}
+                    className="absolute right-0 top-0 bottom-0 px-3 flex items-center justify-center text-muted-foreground hover:text-foreground active:scale-95 transition-transform"
+                    tabIndex={-1}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>

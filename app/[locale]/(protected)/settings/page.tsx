@@ -182,11 +182,11 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="h-full overflow-auto">
-      <div className="max-w-2xl mx-auto px-6 py-8 space-y-6">
+    <div className="h-full overflow-auto bg-background">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-24 md:pb-8">
         <div>
-          <h1 className="text-2xl font-bold">{t('settings.title')}</h1>
-          <p className="text-muted-foreground mt-1">{t('settings.profileDesc')}</p>
+          <h1 className="text-xl sm:text-2xl font-bold">{t('settings.title')}</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('settings.profileDesc')}</p>
         </div>
 
         {/* Profile Card */}

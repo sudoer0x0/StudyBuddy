@@ -116,6 +116,41 @@ body {
   border-radius: 4px;
 }
 
+/* react-pdf text & annotation layers */
+.react-pdf__Page__annotations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.react-pdf__Page__textContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  line-height: 1;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.react-pdf__Page__textContent span {
+  pointer-events: all;
+  opacity: 0.2;
+}
+
+/* Code syntax highlighting */
+.hljs { background: transparent; color: inherit; }
+.hljs-keyword, .hljs-selector-tag, .hljs-subst { color: #d73a49; font-weight: 600; }
+.hljs-string, .hljs-title, .hljs-section, .hljs-attribute, .hljs-literal, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-addition { color: #032f62; }
+.hljs-comment, .hljs-quote, .hljs-deletion, .hljs-meta { color: #6a737d; font-style: italic; }
+.hljs-number, .hljs-regexp, .hljs-link { color: #005cc5; }
+.dark .hljs-keyword, .dark .hljs-selector-tag, .dark .hljs-subst { color: #ff7b72; }
+.dark .hljs-string, .dark .hljs-title, .dark .hljs-section, .dark .hljs-attribute, .dark .hljs-literal, .dark .hljs-template-tag, .dark .hljs-template-variable, .dark .hljs-type, .dark .hljs-addition { color: #a5d6ff; }
+.dark .hljs-comment, .dark .hljs-quote, .dark .hljs-deletion, .dark .hljs-meta { color: #8b949e; }
+.dark .hljs-number, .dark .hljs-regexp, .dark .hljs-link { color: #79c0ff; }
+
 /* Smooth dark mode transitions */
 html {
   color-scheme: light dark;

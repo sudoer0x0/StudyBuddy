@@ -59,7 +59,7 @@ export function AppSidebar({ profile, email }: AppSidebarProps) {
   return (
     <TooltipProvider delayDuration={0}>
       <aside className={cn(
-        'flex h-screen flex-col border-r bg-sidebar transition-all duration-200 shrink-0',
+        'hidden md:flex h-screen flex-col border-r bg-sidebar transition-all duration-200 shrink-0',
         collapsed ? 'w-14' : 'w-56'
       )}>
         {/* ── Logo ── */}

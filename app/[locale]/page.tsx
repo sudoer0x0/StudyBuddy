@@ -34,31 +34,25 @@ export default function LandingPage({ params }: { params: Promise<{ locale: stri
       </header>
 
       {/* Hero */}
-      <section className="text-center pt-20 pb-16 px-6 max-w-4xl mx-auto">
-        <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-8 border border-primary/20">
+      <section className="text-center pt-8 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs sm:text-sm font-medium text-primary mb-4 sm:mb-8 border border-primary/20">
           <Brain className="h-3.5 w-3.5" />
           AI-Powered Learning
         </div>
-        <h1 className="text-5xl sm:text-6xl font-extrabold text-foreground leading-tight mb-4">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.15] mb-3 sm:mb-4 tracking-tight">
           {t('landing.headline1')}<br />
           <span className="text-primary">{t('landing.headline2')}</span>
         </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p className="text-sm sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2">
           {t('landing.subtitle')}
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="flex items-center justify-center">
           <Link
             href="/auth/signup"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition-all hover:shadow-lg hover:-translate-y-0.5"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             {t('landing.startFree')}
             <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/auth/login"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-border bg-card px-7 py-3.5 text-base font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
-          >
-            {t('landing.signIn')}
           </Link>
         </div>
       </section>
