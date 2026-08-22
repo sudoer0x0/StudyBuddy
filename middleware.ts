@@ -12,6 +12,17 @@ const LOCALE_COOKIE = 'sb-locale'
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname
 
+  // ── Bypass static PWA assets from i18n middleware ──────────────────────────
+  if (
+    pathname === '/manifest.json' ||
+    pathname === '/site.webmanifest' ||
+    pathname === '/sw.js' ||
+    pathname === '/favicon.ico' ||
+    pathname === '/icon.svg'
+  ) {
+    return NextResponse.next()
+  }
+
   // ── Locale detection ──────────────────────────────────────────────────────
   const savedLocale = request.cookies.get(LOCALE_COOKIE)?.value
   const validSavedLocale =
@@ -89,6 +100,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$|api/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|manifest\\.json|site\\.webmanifest|sw\\.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|webmanifest)$|api/).*)',
   ],
 }
