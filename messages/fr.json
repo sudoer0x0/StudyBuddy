@@ -25,7 +25,9 @@
     "resetPassword": "Réinitialiser le mot de passe", "sendResetLink": "Envoyer le lien",
     "backToLogin": "Retour à la connexion", "welcomeBack": "Bon retour",
     "signInToContinue": "Connectez-vous pour continuer",
-    "enterDetails": "Entrez vos informations pour commencer", "minPassword": "Min. 6 caractères"
+    "enterDetails": "Entrez vos informations pour commencer", "minPassword": "Min. 6 caractères",
+    "continueWithGoogle": "Continuer avec Google",
+    "orContinueWith": "Ou continuer avec l'e-mail"
   },
   "dashboard": {
     "title": "Mes Cours", "welcomeBack": "Bon retour",

@@ -25,7 +25,9 @@
     "resetPassword": "إعادة تعيين كلمة المرور", "sendResetLink": "إرسال رابط الإعادة",
     "backToLogin": "العودة لتسجيل الدخول", "welcomeBack": "أهلاً بعودتك",
     "signInToContinue": "سجّل دخولك للمتابعة",
-    "enterDetails": "أدخل بياناتك للبدء", "minPassword": "٦ أحرف على الأقل"
+    "enterDetails": "أدخل بياناتك للبدء", "minPassword": "٦ أحرف على الأقل",
+    "continueWithGoogle": "المتابعة باستخدام Google",
+    "orContinueWith": "أو المتابعة عبر البريد الإلكتروني"
   },
   "dashboard": {
     "title": "مقرراتي", "welcomeBack": "أهلاً بعودتك",

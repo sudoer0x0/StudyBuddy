@@ -25,7 +25,9 @@
     "resetPassword": "Reset password", "sendResetLink": "Send reset link",
     "backToLogin": "Back to sign in", "welcomeBack": "Welcome back",
     "signInToContinue": "Sign in to your account to continue",
-    "enterDetails": "Enter your details to get started", "minPassword": "Min. 6 characters"
+    "enterDetails": "Enter your details to get started", "minPassword": "Min. 6 characters",
+    "continueWithGoogle": "Continue with Google",
+    "orContinueWith": "Or continue with email"
   },
   "dashboard": {
     "title": "My Courses", "welcomeBack": "Welcome back",
