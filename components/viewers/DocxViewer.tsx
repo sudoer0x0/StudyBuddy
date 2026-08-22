@@ -59,7 +59,7 @@ export default function DocxViewer({ url }: DocxViewerProps) {
 
   return (
     <div className="h-full overflow-auto bg-background">
-      <div className="max-w-3xl mx-auto py-10 px-10">
+      <div className="max-w-3xl mx-auto py-6 sm:py-10 px-4 sm:px-10">
         <style>{`
           .docx-content { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.8; color: hsl(var(--foreground)); }
           .docx-content h1 { font-size: 2em; font-weight: 700; margin: 1em 0 0.4em; }

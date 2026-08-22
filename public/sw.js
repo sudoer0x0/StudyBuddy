@@ -1,5 +1,5 @@
-// StudyBuddy Lightweight Service Worker
-const CACHE_NAME = 'studybuddy-v1'
+// StudyBuddy Production Service Worker
+const CACHE_NAME = 'studybuddy-v2'
 const STATIC_ASSETS = [
   '/',
   '/manifest.json',
@@ -11,7 +11,7 @@ const STATIC_ASSETS = [
   '/apple-touch-icon.png',
 ]
 
-// Install event: cache core shell assets
+// 1. Install event: Cache core assets and immediately activate
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
@@ -23,7 +23,7 @@ self.addEventListener('install', event => {
   self.skipWaiting()
 })
 
-// Activate event: clean up old caches
+// 2. Activate event: Clean up previous caches
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => {
@@ -34,17 +34,25 @@ self.addEventListener('activate', event => {
   )
 })
 
-// Fetch event: Network-first for navigation, Stale-while-revalidate for static assets
+// 3. Fetch event: Stale-while-revalidate for static assets, network-first for pages
 self.addEventListener('fetch', event => {
   const { request } = event
+  if (request.method !== 'GET') return
+
   const url = new URL(request.url)
 
-  // Skip non-GET requests and Supabase API / auth requests
-  if (request.method !== 'GET' || url.pathname.startsWith('/api/') || url.hostname.includes('supabase.co')) {
+  // Never intercept API routes, Supabase calls, or Auth redirects
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.includes('/auth/callback') ||
+    url.hostname.includes('supabase.co') ||
+    url.hostname.includes('googleapis.com') ||
+    url.hostname.includes('google.com')
+  ) {
     return
   }
 
-  // Static assets (images, fonts, scripts): Cache-first with background revalidation
+  // Static assets (images, styles, scripts, fonts) -> Stale-while-revalidate
   if (
     url.pathname.match(/\.(png|jpg|jpeg|svg|webp|ico|woff|woff2|ttf|eot)$/) ||
     url.pathname.startsWith('/_next/static/')
@@ -67,16 +75,27 @@ self.addEventListener('fetch', event => {
     return
   }
 
-  // HTML / App routes: Network-first, fallback to cache
-  event.respondWith(
-    fetch(request)
-      .then(response => {
-        if (response && response.status === 200 && request.mode === 'navigate') {
-          const responseClone = response.clone()
-          caches.open(CACHE_NAME).then(cache => cache.put(request, responseClone))
-        }
-        return response
-      })
-      .catch(() => caches.match(request).then(cached => cached || caches.match('/')))
-  )
+  // Navigation / Pages -> Network-first with cache fallback
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response && response.status === 200) {
+            const responseClone = response.clone()
+            caches.open(CACHE_NAME).then(cache => cache.put(request, responseClone))
+          }
+          return response
+        })
+        .catch(async () => {
+          const cached = await caches.match(request)
+          if (cached) return cached
+          const rootCached = await caches.match('/')
+          if (rootCached) return rootCached
+          return new Response(
+            '<!DOCTYPE html><html><body><h2>You are offline</h2><p>Please check your connection.</p></body></html>',
+            { headers: { 'Content-Type': 'text/html' } }
+          )
+        })
+    )
+  }
 })

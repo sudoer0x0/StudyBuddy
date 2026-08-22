@@ -9,7 +9,7 @@ export default function LandingPage({ params }: { params: Promise<{ locale: stri
   return (
     <div className="min-h-screen bg-background">
       {/* Nav */}
-      <header className="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+      <header className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-7xl mx-auto">
         <div className="flex items-center gap-2">
           <div className="rounded-xl bg-primary p-2 shadow-sm">
             <BookOpen className="h-5 w-5 text-primary-foreground" />
@@ -20,13 +20,13 @@ export default function LandingPage({ params }: { params: Promise<{ locale: stri
           <LanguageSwitcher variant="ghost" />
           <Link
             href="/auth/login"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2"
+            className="hidden sm:inline-flex text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2"
           >
             {t('landing.signIn')}
           </Link>
           <Link
             href="/auth/signup"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors"
           >
             {t('landing.signUp')}
           </Link>
@@ -34,25 +34,31 @@ export default function LandingPage({ params }: { params: Promise<{ locale: stri
       </header>
 
       {/* Hero */}
-      <section className="text-center pt-8 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 max-w-4xl mx-auto">
-        <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs sm:text-sm font-medium text-primary mb-4 sm:mb-8 border border-primary/20">
-          <Brain className="h-3.5 w-3.5" />
-          AI-Powered Learning
+      <section className="text-center pt-12 sm:pt-20 pb-16 sm:pb-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div className="inline-flex items-center gap-2 rounded-full bg-muted/80 dark:bg-muted/40 px-4 py-1.5 text-xs sm:text-sm font-medium text-foreground mb-6 sm:mb-8 border border-border/60 shadow-2xs">
+          <Brain className="h-4 w-4 text-primary" />
+          <span>AI-Powered Learning</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.15] mb-3 sm:mb-4 tracking-tight">
+        <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground leading-[1.1] mb-6 tracking-tight max-w-3xl mx-auto">
           {t('landing.headline1')}<br />
           <span className="text-primary">{t('landing.headline2')}</span>
         </h1>
-        <p className="text-sm sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2">
+        <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed">
           {t('landing.subtitle')}
         </p>
-        <div className="flex items-center justify-center">
+        <div className="flex flex-col items-center justify-center gap-3 w-full max-w-xs mx-auto">
           <Link
             href="/auth/signup"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95 min-h-[48px]"
           >
             {t('landing.startFree')}
             <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/auth/login"
+            className="w-full inline-flex items-center justify-center rounded-full border border-border bg-card/60 backdrop-blur-xs px-8 py-3 text-base font-medium text-foreground hover:bg-muted/60 transition-colors shadow-2xs min-h-[44px]"
+          >
+            {t('landing.signIn')}
           </Link>
         </div>
       </section>

@@ -356,8 +356,8 @@ export default function PDFViewer({ url }: Props) {
                 <Page
                   pageNumber={pg}
                   scale={scale}
-                  renderTextLayer
-                  renderAnnotationLayer
+                  renderTextLayer={false}
+                  renderAnnotationLayer={false}
                   loading={
                     <div className="flex items-center justify-center p-6 bg-card h-48 w-full max-w-full">
                       <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -371,8 +371,8 @@ export default function PDFViewer({ url }: Props) {
             <Page
               pageNumber={currentPage}
               scale={scale}
-              renderTextLayer
-              renderAnnotationLayer
+              renderTextLayer={false}
+              renderAnnotationLayer={false}
               className="shadow-lg rounded-md overflow-hidden max-w-full bg-card"
               loading={
                 <div className="flex items-center justify-center p-8 bg-card">
